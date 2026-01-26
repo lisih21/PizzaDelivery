@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		6DABA24B2F27C2BC0046AE33 /* PizzaDelivery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PizzaDelivery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6DABA24B2F27C2BC0046AE33 /* PizzaDelivery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = PizzaDelivery.app; path = "/Users/lesechka/Desktop/apps/PizzaDelivery/PizzaDelivery/build/Debug-iphoneos/PizzaDelivery.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -46,16 +46,7 @@
 			isa = PBXGroup;
 			children = (
 				6DABA24D2F27C2BC0046AE33 /* PizzaDelivery */,
-				6DABA24C2F27C2BC0046AE33 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		6DABA24C2F27C2BC0046AE33 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				6DABA24B2F27C2BC0046AE33 /* PizzaDelivery.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -108,7 +99,7 @@
 			mainGroup = 6DABA2422F27C2BC0046AE33;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 6DABA24C2F27C2BC0046AE33 /* Products */;
+			productRefGroup = 6DABA2422F27C2BC0046AE33;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
