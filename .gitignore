@@ -1,0 +1,25 @@
+# Xcode
+DerivedData/
+*.xcworkspace
+!default.xcworkspace
+xcuserdata/
+
+# Build
+build/
+
+# SwiftPM
+.build/
+Package.resolved
+
+# CocoaPods 
+Pods/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# macOS
+.DS_Store
+
