@@ -7,18 +7,30 @@
 
 import Foundation
 
-final class InsecureSessionDelegate: NSObject, URLSessionDelegate {
+final class InsecureTLSDelegate: NSObject, URLSessionDelegate {
+    private let allowedHosts: Set<String>
+
+    init(allowedHosts: Set<String>) {
+        self.allowedHosts = allowedHosts
+    }
 
     func urlSession(_ session: URLSession,
                     didReceive challenge: URLAuthenticationChallenge,
                     completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
 
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
-              let trust = challenge.protectionSpace.serverTrust else {
+            let trust = challenge.protectionSpace.serverTrust else {
             completionHandler(.performDefaultHandling, nil)
             return
         }
 
-        completionHandler(.useCredential, URLCredential(trust: trust))
+        let host = challenge.protectionSpace.host
+
+        // Отключаем проверку ТОЛЬКО для нужных хостов
+        if allowedHosts.contains(host) {
+            completionHandler(.useCredential, URLCredential(trust: trust))
+        } else {
+            completionHandler(.performDefaultHandling, nil)
+        }
     }
 }
