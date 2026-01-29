@@ -24,7 +24,7 @@ struct PizzaDTO: Decodable {
     let description: String
     let sizes: [PizzaSizeDTO]
     let doughs: [PizzaDoughDTO]
-    let calories: Int
+    let calories: Double
     let protein: String
     let totalFat: String
     let carbohydrates: String
