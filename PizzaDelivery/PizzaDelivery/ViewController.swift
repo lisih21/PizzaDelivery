@@ -14,7 +14,6 @@ class ViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        testNetwork()
     }
     
     init(client: APIClient) {
@@ -26,17 +25,6 @@ class ViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
     
-    private func testNetwork() {
-        Task {
-            do {
-                let response: PizzaCatalogResponseDTO =
-                try await client.get(path: "/api/pizza/catalog")
-                
-                print("Catalog count:", response.catalog.count)
-            } catch {
-                print("Network error:", error)
-            }
-        }
-    }
+
 }
 

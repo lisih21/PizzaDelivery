@@ -1,9 +1,3 @@
-//
-//  CatalogResponseDTO.swift
-//  PizzaDelivery
-//
-//  Created by Olesya Sinitsyna on 26.01.2026.
-//
 
 
 // MARK: - Response

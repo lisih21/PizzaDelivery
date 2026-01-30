@@ -102,7 +102,8 @@ public struct Pizza: Equatable, Sendable {
     public let isGlutenFree: Bool
     public let isNew: Bool
     public let isHit: Bool
-
+    
+   
     public init(
         id: String,
         name: String,
@@ -142,4 +143,6 @@ public struct Pizza: Equatable, Sendable {
         self.isNew = isNew
         self.isHit = isHit
     }
+    
+    
 }
