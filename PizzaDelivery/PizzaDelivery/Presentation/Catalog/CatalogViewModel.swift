@@ -5,7 +5,10 @@ import Foundation
 final class CatalogViewModel {
     
     private let getCatalogUseCase: GetPizzasCatalogUseCase
+    private let imageURLBuilder: ImageURLBuilder
+
     private let calculateMinPriceUseCase: CalculatePizzaMinPriceUseCase
+
     
     private var pizzas: [Pizza] = []
     
@@ -17,10 +20,13 @@ final class CatalogViewModel {
     
     init(
         getCatalogUseCase: GetPizzasCatalogUseCase,
-        calculateMinPriceUseCase: CalculatePizzaMinPriceUseCase
+        calculateMinPriceUseCase: CalculatePizzaMinPriceUseCase,
+        imageURLBuilder: ImageURLBuilder
+
     ) {
         self.getCatalogUseCase = getCatalogUseCase
         self.calculateMinPriceUseCase = calculateMinPriceUseCase
+        self.imageURLBuilder = imageURLBuilder
     }
     
     // MARK: - Public
@@ -48,19 +54,24 @@ final class CatalogViewModel {
     func viewData(at index: Int) -> PizzaCellViewData {
         let pizza = pizzas[index]
         let minPrice = calculateMinPriceUseCase.execute(sizes: pizza.sizes)
-        
+        print(imageURLBuilder.self)
+
+        print(imageURLBuilder.makeURL(from: pizza.img))
         return PizzaCellViewData(
             title: pizza.name,
             description: pizza.description,
             minPrice: minPrice,
-            imageURL: pizza.img
+            imageURL: imageURLBuilder.makeURL(from: pizza.img)
         )
     }
-    
-   
+
     
     func count() -> Int {
         pizzas.count
     }
     
+    
+    func pizza(at index: Int) -> Pizza {
+        pizzas[index]
+    }
 }

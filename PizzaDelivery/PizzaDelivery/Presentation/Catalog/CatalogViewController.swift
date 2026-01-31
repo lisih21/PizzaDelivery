@@ -98,7 +98,6 @@ extension CatalogViewController {
 
 extension CatalogViewController: UITableViewDataSource, UITableViewDelegate {
     
-    // for dataSource
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         viewModel.count()
     }
@@ -109,9 +108,14 @@ extension CatalogViewController: UITableViewDataSource, UITableViewDelegate {
         else {	return UITableViewCell()}
         
         let data = viewModel.viewData(at: indexPath.row)
-        cell.configure(title: data.title,
-                       description: data.description,
-                       minPrice: data.minPrice)
+        cell.configure(
+            title: data.title,
+            description: data.description,
+            minPrice: data.minPrice,
+            imageURL: data.imageURL
+                  )
+        
+
         
         return cell
     }
@@ -124,8 +128,18 @@ extension CatalogViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     private func openDetails(for pizza: Pizza) {
-        let vc = PizzaDetailsViewController(pizza: pizza)
-        print(pizza.img)
+        
+        let imageURLBuilder = ImageURLBuilder(baseURL: AppConfig.baseimageURL)
+
+        
+        let viewModel = PizzaDetailsViewModel(
+            pizza: pizza,
+            imageURLBuilder: imageURLBuilder,
+            calculateTotalPriceUseCase: CalculatePizzaTotalPriceUseCaseImpl()
+        )
+
+        let vc = PizzaDetailsViewController(viewModel: viewModel)
         navigationController?.pushViewController(vc, animated: true)
     }
+
 }

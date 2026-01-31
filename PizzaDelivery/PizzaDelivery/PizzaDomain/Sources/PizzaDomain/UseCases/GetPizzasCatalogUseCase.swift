@@ -1,7 +1,5 @@
 
 
-
-
 public protocol PizzaRepository {
     func getCatalog() async throws -> [Pizza]
 }
@@ -11,8 +9,7 @@ public protocol GetPizzasCatalogUseCase {
 }
 
 
-
-public final class GetPizzasCatalogUseCaseImpl: GetPizzasCatalogUseCase {
+public struct GetPizzasCatalogUseCaseImpl: GetPizzasCatalogUseCase {
     private let repository: PizzaRepository
 
     public init(repository: PizzaRepository) {

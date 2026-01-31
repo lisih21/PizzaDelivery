@@ -1,5 +1,7 @@
 import UIKit
 import PizzaDomain
+import Kingfisher
+
 
 final class PizzaCell: UITableViewCell {
     
@@ -9,7 +11,10 @@ final class PizzaCell: UITableViewCell {
     private let titleLabel = UILabel()
     private let descriptionLabel = UILabel()
     private let priceLabel = UILabel()
-
+    
+    private var imageTask: Task<Void, Never>?
+    
+    
     private let textStack = UIStackView()
     
     // MARK: - Init
@@ -23,25 +28,41 @@ final class PizzaCell: UITableViewCell {
     }
     
     override func prepareForReuse() {
-            super.prepareForReuse()
-            pizzaImageView.image = nil
-            titleLabel.text = nil
-            descriptionLabel.text = nil
-            priceLabel.text = nil
-        }
-
+        super.prepareForReuse()
+        imageTask?.cancel()
+        
+        pizzaImageView.image = nil
+        titleLabel.text = nil
+        descriptionLabel.text = nil
+        priceLabel.text = nil
+    }
+    
     // MARK: - Public
-
-    func configure(
-         title: String,
-         description: String,
-         minPrice: Int
-     ) {
-         titleLabel.text = title
-         descriptionLabel.text = description
-         priceLabel.text = "от \(minPrice) ₽"
-     }
- }
+    
+    func configure(title: String, description: String, minPrice: Int, imageURL: URL?) {
+        imageTask?.cancel()
+        imageTask = nil
+        
+        titleLabel.text = title
+        descriptionLabel.text = description
+        priceLabel.text = "от \(minPrice) ₽"
+        
+        pizzaImageView.image = UIImage(named: "pizzaDefault")
+        pizzaImageView.tintColor = .systemRed
+        
+        guard let imageURL else { return }
+        
+        imageTask = Task { [weak self] in
+            do {
+                let image = try await ImageLoadingManager.shared.load(from: imageURL)
+                guard !Task.isCancelled else { return }
+                await MainActor.run { self?.pizzaImageView.image = image }
+            } catch {
+            }
+        }
+    }
+}
+    
 
 // MARK: - Private
 
@@ -59,7 +80,7 @@ private extension PizzaCell {
             pizzaImageView.translatesAutoresizingMaskIntoConstraints = false
         
             pizzaImageView.contentMode = .scaleAspectFill //
-//            pizzaImageView.clipsToBounds = true
+            pizzaImageView.clipsToBounds = true
             pizzaImageView.layer.cornerRadius = 36
         }
     

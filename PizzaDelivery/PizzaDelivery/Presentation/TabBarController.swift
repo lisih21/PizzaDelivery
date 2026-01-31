@@ -35,18 +35,22 @@ final class TabBarController: UITabBarController {
         let repo = PizzaRepositoryImpl(client: client)
         let getCatalog = GetPizzasCatalogUseCaseImpl(repository: repo)
         let calculatePrice = CalculatePizzaMinPriceUseCaseImpl()
+        let imageURLBuilder = ImageURLBuilder(baseURL: AppConfig.baseimageURL)
 
         let vm = CatalogViewModel(
             getCatalogUseCase: getCatalog,
-            calculateMinPriceUseCase: calculatePrice
+            calculateMinPriceUseCase: calculatePrice,
+            imageURLBuilder: imageURLBuilder
+            
+            
         )
 
         let vc = CatalogViewController(viewModel: vm)
         
         vc.tabBarItem = UITabBarItem(
             title: "Пицца",
-            image: UIImage(named: "pizza"),
-            selectedImage: UIImage(named: "pizza"))
+            image: UIImage(named: "pizzaNavigation"),
+            selectedImage: UIImage(named: "pizzaNavigation"))
 
     
         tabBar.unselectedItemTintColor = .systemGray

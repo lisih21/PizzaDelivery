@@ -1,21 +1,25 @@
-//
-//  SceneDelegate.swift
-//  PizzaDelivery
-//
-//  Created by Olesya Sinitsyna on 26.01.2026.
-//
 
 import UIKit
 import PizzaDomain
+import Kingfisher
+
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
     
+    private let insecureHandler = InsecureChallengeHandler(
+        allowedHosts: ["www.shift-intensive.ru", "shift-intensive.ru"]
+    )
+    
         
         func scene(_ scene: UIScene,
                    willConnectTo     session: UISceneSession,
                    options connectionOptions: UIScene.ConnectionOptions) {
+                
+            let downloader = ImageDownloader.default
+            downloader.authenticationChallengeResponder = insecureHandler
+            KingfisherManager.shared.downloader = downloader
 
             guard let windowScene = (scene as? UIWindowScene) else { return }
             
@@ -24,17 +28,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 delegate: InsecureTLSDelegate(allowedHosts: ["www.shift-intensive.ru", "shift-intensive.ru"]),
                 delegateQueue: nil
             )
-
             
+            let b = ImageURLBuilder(baseURL: AppConfig.baseimageURL)
+            print(AppConfig.baseimageURL)
+            print(b.makeURL(from: "/static/images/pizza/7.webp"))
+            
+      
             let client = APIClient(
-                baseURL: URL(string: "https://www.shift-intensive.ru")!,
+                baseURL: AppConfig.baseURL,
                 session: session
             )
             
-            
-            guard let windowScene = (scene as? UIWindowScene) else { return }
+        
             let window = UIWindow(windowScene: windowScene)
-
             window.rootViewController = TabBarController(client: client)
             window.makeKeyAndVisible()
             self.window = window
