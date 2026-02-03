@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		6D0E7EBB2F2B516100DA9995 /* PizzaDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 6D0E7EBA2F2B516100DA9995 /* PizzaDomain */; };
+		6D0E7F322F2CE5FC00DA9995 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 6D0E7F312F2CE5FC00DA9995 /* Kingfisher */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		6DABA24B2F27C2BC0046AE33 /* PizzaDelivery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PizzaDelivery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6DABA2B42F29E37E0046AE33 /* PizzaDelivery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PizzaDelivery.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -15,6 +20,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				PizzaDomain,
 			);
 			target = 6DABA24A2F27C2BC0046AE33 /* PizzaDelivery */;
 		};
@@ -36,26 +42,28 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6D0E7F322F2CE5FC00DA9995 /* Kingfisher in Frameworks */,
+				6D0E7EBB2F2B516100DA9995 /* PizzaDomain in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6D0E7EB92F2B516100DA9995 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		6DABA2422F27C2BC0046AE33 = {
 			isa = PBXGroup;
 			children = (
 				6DABA24D2F27C2BC0046AE33 /* PizzaDelivery */,
-				6DABA24C2F27C2BC0046AE33 /* Products */,
+				6DABA2B42F29E37E0046AE33 /* PizzaDelivery.app */,
+				6D0E7EB92F2B516100DA9995 /* Frameworks */,
 			);
-			sourceTree = "<group>";
-		};
-		6DABA24C2F27C2BC0046AE33 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				6DABA24B2F27C2BC0046AE33 /* PizzaDelivery.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -78,9 +86,11 @@
 			);
 			name = PizzaDelivery;
 			packageProductDependencies = (
+				6D0E7EBA2F2B516100DA9995 /* PizzaDomain */,
+				6D0E7F312F2CE5FC00DA9995 /* Kingfisher */,
 			);
 			productName = PizzaDelivery;
-			productReference = 6DABA24B2F27C2BC0046AE33 /* PizzaDelivery.app */;
+			productReference = 6DABA2B42F29E37E0046AE33 /* PizzaDelivery.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -107,8 +117,11 @@
 			);
 			mainGroup = 6DABA2422F27C2BC0046AE33;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6D0E7F302F2CE5FC00DA9995 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 6DABA24C2F27C2BC0046AE33 /* Products */;
+			productRefGroup = 6DABA2422F27C2BC0046AE33;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -149,9 +162,8 @@
 				INFOPLIST_FILE = PizzaDelivery/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -161,7 +173,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -180,9 +192,8 @@
 				INFOPLIST_FILE = PizzaDelivery/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -192,7 +203,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -341,6 +352,29 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6D0E7F302F2CE5FC00DA9995 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.6.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6D0E7EBA2F2B516100DA9995 /* PizzaDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PizzaDomain;
+		};
+		6D0E7F312F2CE5FC00DA9995 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6D0E7F302F2CE5FC00DA9995 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6DABA2432F27C2BC0046AE33 /* Project object */;
 }
