@@ -1,9 +1,3 @@
-//
-//  InsecureSessionDelegate.swift
-//  PizzaDelivery
-//
-//  Created by Olesya Sinitsyna on 28.01.2026.
-//
 
 import Foundation
 
